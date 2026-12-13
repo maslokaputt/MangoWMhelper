@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="mangowmhelper"
+APP_NAME="MangoWM Helper"
 BUILD_DIR="build_stage"
 DIST_DIR="dist"
 
