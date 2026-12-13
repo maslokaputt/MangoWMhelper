@@ -31,7 +31,7 @@ def on_activate(app: Gtk.Application) -> None:
 
 
 def main() -> int:
-    app = Gtk.Application(application_id="pl.maslovibes.mangowmhelper")
+    app = Gtk.Application(application_id="xyz.maslodev.mangowmhelper")
     app.connect("activate", on_activate)
     return app.run(sys.argv)
 
