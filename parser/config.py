@@ -16,20 +16,6 @@ class MangoConfig:
         self.config_path.parent.mkdir(parents=True, exist_ok=True)
         self.config_path.write_text(content, encoding="utf-8")
 
-    def append_directive(self, key: str, value: str) -> None:
-            raw = self.read_raw()
-            prefix = "" if (not raw or raw.endswith("\n")) else "\n"
-            self.write_raw(f"{raw}{prefix}{key}={value}\n")
-
-        def remove_directive(self, key: str, value: str) -> None:
-            target = f"{key}={value}"
-            new_lines = [
-                line for line in self.read_raw().splitlines()
-                if line.strip() != target
-            ]
-            self.write_raw("\n".join(new_lines) + "\n")
-
-
     def get_directives(self, key: str) -> list[str]:
         """Return all values matching `key=value` lines (ignoring comments)."""
         results = []
@@ -62,4 +48,17 @@ class MangoConfig:
         if not updated:
             new_lines.append(f"{key}={value}")
 
+        self.write_raw("\n".join(new_lines) + "\n")
+
+    def append_directive(self, key: str, value: str) -> None:
+        raw = self.read_raw()
+        prefix = "" if (not raw or raw.endswith("\n")) else "\n"
+        self.write_raw(f"{raw}{prefix}{key}={value}\n")
+
+    def remove_directive(self, key: str, value: str) -> None:
+        target = f"{key}={value}"
+        new_lines = [
+            line for line in self.read_raw().splitlines()
+            if line.strip() != target
+        ]
         self.write_raw("\n".join(new_lines) + "\n")
