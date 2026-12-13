@@ -48,6 +48,7 @@ git clone https://github.com/maslokaputt/MangoWMhelper.git
 cd MangoWMhelper
 ./build.sh
 ```
+(you also can run whole thing by downloading it from releases and using `./MangoWM\ Helper `)
 Then, you can launch it from your app launcher.
 ## Project structure
 ```
