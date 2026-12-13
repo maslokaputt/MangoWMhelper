@@ -46,9 +46,9 @@ yay -S mangowmhelper-git
 ```bash
 git clone https://github.com/maslokaputt/MangoWMhelper.git
 cd MangoWMhelper
-python main.py
+./build.sh
 ```
-
+Then, you can launch it from your app launcher.
 ## Project structure
 ```
 MangoWMhelper/
