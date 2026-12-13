@@ -29,6 +29,7 @@ class MangoConfig:
             ]
             self.write_raw("\n".join(new_lines) + "\n")
 
+
     def get_directives(self, key: str) -> list[str]:
         """Return all values matching `key=value` lines (ignoring comments)."""
         results = []
