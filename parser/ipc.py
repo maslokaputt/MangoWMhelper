@@ -62,6 +62,24 @@ class MangoIPC:
     def get_focused_client(self) -> str:
         return self._run("get", "focusing-client")
 
+    def get_layers(self) -> str:
+            return self._run("get", "all-layers")
+
+        def get_last_open_surface(self) -> str:
+            return self._run("get", "last_open_surface")
+
+        def get_layers_data(self) -> list[dict]:
+            raw = self.get_layers()
+            try:
+                data = json.loads(raw)
+                if isinstance(data, dict):
+                    return data.get("layers", [])
+                if isinstance(data, list):
+                    return data
+                return []
+            except Exception:
+                return []
+
     def get_layouts(self) -> str:
         return self._run("get", "layouts")
 
