@@ -29,6 +29,6 @@ def on_activate(app: Gtk.Application) -> None:
 
 
 if __name__ == "__main__":
-    app = Gtk.Application(application_id="pl.maslovibes.mangowmhelper")
+    app = Gtk.Application(application_id="xyz.maslodev.mangowmhelper")
     app.connect("activate", on_activate)
     sys.exit(app.run(sys.argv))
