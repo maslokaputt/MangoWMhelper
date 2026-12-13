@@ -29,6 +29,36 @@ class MangoConfig:
                     results.append(v.strip())
         return results
 
+    def get_input_bindings(self, directive: str) -> list[dict]:
+            """Parse mousebind, axisbind, gesturebind, or switchbind lines with active key_mode."""
+            current_mode = "default"
+            results: list[dict] = []
+
+            for line in self.read_raw().splitlines():
+                stripped = line.strip()
+                if not stripped or stripped.startswith("#") or "=" not in stripped:
+                    continue
+
+                lhs, rhs = stripped.split("=", 1)
+                lhs = lhs.strip()
+                rhs = rhs.strip()
+
+                if lhs == "key_mode":
+                    current_mode = rhs or "default"
+                    continue
+
+                if lhs == directive:
+                    results.append(
+                        {
+                            "mode": current_mode,
+                            "lhs": lhs,
+                            "rhs": rhs,
+                            "raw": stripped,
+                        }
+                    )
+
+            return results
+
     def set_single_directive(self, key: str, value: str) -> None:
         """Update an existing `key=value` directive or append it if missing."""
         lines = self.read_raw().splitlines()
