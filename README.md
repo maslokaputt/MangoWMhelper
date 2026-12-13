@@ -50,22 +50,37 @@ python main.py
 ```
 
 ## Project structure
+```
 MangoWMhelper/
-├── main.py                  # GTK4 application entry point and CSS loader
-├── PKGBUILD                 # Arch Linux package build script
-├── mangowmhelper.desktop    # Desktop launcher entry
-├── assets/
-│   └── style.css            # Catppuccin-inspired GTK4 stylesheet
-├── parser/
-│   ├── config.py            # Recursive config.conf & source= parser/writer
-│   └── ipc.py               # mmsg IPC wrapper, JSON state queries & watch streams
-└── ui/
-    ├── window.py            # Main sidebar navigation and IPC status bar
-    ├── widgets.py           # Declarative form controls and RGBA hex pickers
-    ├── visuals/             # Theming, Status Bar, Window Effects, Animations
-    ├── window_management/   # Layouts, Rules, Overview, Scratchpad
-    └── bindings_input/      # Key Bindings, Mouse & Gestures
 
+├── main.py                  # GTK4 application entry point and CSS loader
+
+├── PKGBUILD                 # Arch Linux package build script
+
+├── mangowmhelper.desktop    # Desktop launcher entry
+
+├── assets/
+
+│   └── style.css            # Catppuccin-inspired GTK4 stylesheet
+
+├── parser/
+
+│   ├── config.py            # Recursive config.conf & source= parser/writer
+
+│   └── ipc.py               # mmsg IPC wrapper, JSON state queries & watch streams
+
+└── ui/
+    
+    ├── window.py            # Main sidebar navigation and IPC status bar
+    
+    ├── widgets.py           # Declarative form controls and RGBA hex pickers
+    
+    ├── visuals/             # Theming, Status Bar, Window Effects, Animations
+   
+    ├── window_management/   # Layouts, Rules, Overview, Scratchpad 
+    
+    └── bindings_input/      # Key Bindings, Mouse & Gestures
+```
 ## License
 
 **This project is licensed under the MIT License. See the LICENSE file for details.**
