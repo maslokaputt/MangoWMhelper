@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MangoWM Helper
+Comment=GUI Configuration Tool for mangoWM
+Exec=mangowmhelper
+Icon=mangowmhelper
+Categories=Settings;DesktopSettings;
+Terminal=false
