@@ -1,2 +1,78 @@
+window {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+}
 
+.sidebar-box {
+    background-color: #181825;
+    border-radius: 10px;
+    padding: 12px;
+}
 
+.header-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #cdd6f4;
+}
+
+.category-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #a6adc8;
+}
+
+.user-avatar {
+    border-radius: 999px;
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-left: 8px;
+    color: #bac2de;
+    font-size: 13px;
+}
+
+.nav-button:hover {
+    background-color: #313244;
+}
+
+.nav-button.active {
+    background-color: rgba(249, 226, 175, 0.12);
+    color: #f9e2af;
+    border-left: 3px solid #f9e2af;
+}
+
+.content-panel {
+    background-color: #181825;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.card-box {
+    background-color: #1e1e2e;
+    border-radius: 8px;
+    padding: 14px;
+    border: 1px solid #313244;
+}
+
+.action-button {
+    background-color: #89b4fa;
+    color: #11111b;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: none;
+}
+
+.action-button:hover {
+    background-color: #b4befe;
+}
+
+.status-bar-label {
+    font-size: 12px;
+    color: #a6adc8;
+}
