@@ -1,3 +1,4 @@
+
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -40,7 +41,7 @@ class RulesPage(Gtk.Box):
         form_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         form_card.add_css_class("card-box")
 
-        form_title = Gtk.Label(label="Add New windowrule", xalign=0)
+        form_title = Gtk.Label(label="Add New window_rule", xalign=0)
         form_title.add_css_class("category-title")
         form_card.append(form_title)
 
@@ -108,14 +109,14 @@ class RulesPage(Gtk.Box):
         while child := self.rules_list.get_first_child():
             self.rules_list.remove(child)
 
-        rules = self.config.get_directives("windowrule")
+        rules = self.config.get_directives("window_rule")
         if not rules:
-            self.rules_list.append(Gtk.Label(label="No windowrule entries found.", xalign=0))
+            self.rules_list.append(Gtk.Label(label="No window_rule entries found.", xalign=0))
             return
 
         for rule in rules:
             row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-            lbl = Gtk.Label(label=f"windowrule={rule}", xalign=0)
+            lbl = Gtk.Label(label=f"window_rule={rule}", xalign=0)
             lbl.set_hexpand(True)
             lbl.set_selectable(True)
 
@@ -133,10 +134,10 @@ class RulesPage(Gtk.Box):
             return
 
         directive_val = f"{action_part},{match_part}"
-        self.config.append_directive("windowrule", directive_val)
+        self.config.append_directive("window_rule", directive_val)
         self.rule_entry.set_text("")
         self.refresh_rules()
 
     def _on_delete_rule(self, _button: Gtk.Button, rule_value: str) -> None:
-        self.config.remove_directive("windowrule", rule_value)
+        self.config.remove_directive("window_rule", rule_value)
         self.refresh_rules()
